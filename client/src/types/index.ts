@@ -1,0 +1,1 @@
+export type Role='ADMIN'|'MANAGER'|'EMPLOYEE'|'CUSTOMER';export type MenuItem={id:string;name:string;description:string;price:number;imageUrl:string;category:{name:string};isFavorite?:boolean};export type Reservation={id:string;date:string;guests:number;status:string};export type User={id:string;name:string;email:string;role:Role};

@@ -1,0 +1,3 @@
+import type {NextFunction,Request,Response} from 'express';import type {Role} from '@prisma/client';import {verifyAccessToken} from '../utils/jwt.js';
+export function authenticate(req:Request,res:Response,next:NextFunction){const token=req.headers.authorization?.replace('Bearer ','');if(!token)return res.status(401).json({message:'Token ausente'});try{req.user=verifyAccessToken(token);return next();}catch{return res.status(401).json({message:'Token inválido'});}}
+export const authorize=(roles:Role[])=>(req:Request,res:Response,next:NextFunction)=>req.user&&roles.includes(req.user.role)?next():res.status(403).json({message:'Sem permissão'});

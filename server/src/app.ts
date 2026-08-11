@@ -1,0 +1,2 @@
+import cors from 'cors';import express from 'express';import helmet from 'helmet';import morgan from 'morgan';import swaggerUi from 'swagger-ui-express';import {env} from './config/env.js';import {swaggerSpec} from './config/swagger.js';import {routes} from './routes/index.js';
+const app=express();app.use(helmet());app.use(cors({origin:env.CORS_ORIGIN,credentials:true}));app.use(express.json());app.use(morgan('dev'));app.use('/docs',swaggerUi.serve,swaggerUi.setup(swaggerSpec));app.use('/api',routes);app.listen(env.PORT,()=>console.log(`Atlas API running on ${env.PORT}`));
