@@ -1,0 +1,2 @@
+import 'dotenv/config';import {z} from 'zod';
+const schema=z.object({PORT:z.coerce.number().default(3333),DATABASE_URL:z.string().default('postgresql://atlas:atlas@localhost:5432/atlas'),JWT_SECRET:z.string().default('dev-secret'),JWT_REFRESH_SECRET:z.string().default('dev-refresh-secret'),CORS_ORIGIN:z.string().default('http://localhost:5173'),CLOUDINARY_URL:z.string().optional(),SMTP_HOST:z.string().optional(),SMTP_PORT:z.coerce.number().optional(),SMTP_USER:z.string().optional(),SMTP_PASS:z.string().optional()});export const env=schema.parse(process.env);

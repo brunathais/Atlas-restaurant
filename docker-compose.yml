@@ -1,0 +1,20 @@
+services:
+  postgres:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_USER: atlas
+      POSTGRES_PASSWORD: atlas
+      POSTGRES_DB: atlas
+    ports: ['5432:5432']
+    volumes: [atlas-data:/var/lib/postgresql/data]
+  api:
+    build: .
+    command: npm --prefix server run dev
+    environment:
+      DATABASE_URL: postgresql://atlas:atlas@postgres:5432/atlas
+      JWT_SECRET: atlas-secret
+      JWT_REFRESH_SECRET: atlas-refresh
+      CORS_ORIGIN: http://localhost:5173
+    ports: ['3333:3333']
+    depends_on: [postgres]
+volumes: {atlas-data: {}}

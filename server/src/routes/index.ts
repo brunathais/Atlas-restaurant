@@ -1,0 +1,1 @@
+import {Router} from 'express';import {authRoutes} from './auth.routes.js';import {productRoutes} from './product.routes.js';export const routes=Router();routes.use('/auth',authRoutes);routes.use('/products',productRoutes);routes.get('/health',(_,res)=>res.json({status:'ok',service:'Atlas API'}));
